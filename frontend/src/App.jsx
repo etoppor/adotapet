@@ -99,8 +99,12 @@ export default function App() {
   // ---------- TELAS ----------
   if (!token) {
     return (
-      <div className="caixa">
-        <h1>🐾 AdotaPet</h1>
+      <div className="pata">
+      <div className="dedos">
+      <span></span><span></span><span></span><span></span>
+      </div>
+      <div className="almofada">
+        <h1>AdotaPet</h1>
         <form onSubmit={enviarAuth}>
           {modoCadastro && (
             <input placeholder="Nome" value={auth.nome}
@@ -116,7 +120,9 @@ export default function App() {
           {modoCadastro ? 'Já tenho conta' : 'Criar uma conta'}
         </p>
       </div>
+      </div>
     );
+
   }
 
   return (

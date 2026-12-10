@@ -1,9 +1,9 @@
-body { font-family: sans-serif; background: #f3f0ff; margin: 0; }
+body { font-family: sans-serif; background: #f2f6e6; margin: 0; }
 .caixa { max-width: 520px; margin: 40px auto; background: #fff; padding: 24px; border-radius: 12px; }
 h1 { color: #6b46c1; margin-top: 0; }
 form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
 input { padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
-button { padding: 8px 12px; background: #6b46c1; color: #fff; border: none; border-radius: 6px; cursor: pointer; margin-left: 4px; }
+button { padding: 8px 12px; background:#6b8e23; color: #fff; border: none; border-radius: 6px; cursor: pointer; margin-left: 4px; }
 .linha { display: flex; gap: 8px; }
 .linha input { flex: 1; }
 .pet { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; gap: 8px; }
@@ -11,3 +11,9 @@ button { padding: 8px 12px; background: #6b46c1; color: #fff; border: none; bord
 form > button { margin-left: 0; }
 .link { color: #6b46c1; cursor: pointer; text-align: center; }
 .sair { background: #999; }
+/* Tela de login em formato de pata */
+.pata { width: 380px; max-width: 92vw; margin: 40px auto; }
+.dedos { display: flex; justify-content: center; gap: 12px; align-items: flex-end; margin-bottom: 10px; }
+.dedos span { width: 70px; height: 88px; background: #fff; border-radius: 50%; }
+.dedos span:first-child, .dedos span:last-child { height: 76px; transform: translateY(26px); }
+.almofada { background: #fff; padding: 50px 56px 56px; border-radius: 48% 48% 44% 44% / 42% 42% 58% 58%; text-align: center; }
