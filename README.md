@@ -46,8 +46,7 @@ npm run dev            # abre em http://localhost:5173
 ```
 
 ## Links publicados
-- Frontend: https://SEU-PROJETO.vercel.app
-- Backend: https://SEU-PROJETO.onrender.com
-
+- Frontend: https://adotapet-six.vercel.app
+- Backend: https://adotapet-vouz.onrender.com
 ## Integrante
-- Eduarda Tóppor (projeto individual)
+- Eduarda Tóppor
