@@ -33,7 +33,7 @@ Ao informar o CEP, a cidade do pet é preenchida automaticamente pela API públi
 ```bash
 cd backend
 npm install
-cp .env.example .env   # coloque a DATABASE_URL do Supabase e um JWT_SECRET
+cp .env   # coloque a DATABASE_URL do Supabase e um JWT_SECRET
 npm start              # API em http://localhost:3000
 ```
 As tabelas são criadas automaticamente na primeira execução.
