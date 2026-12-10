@@ -91,7 +91,8 @@ export default function App() {
     const resp = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
     const dados = await resp.json();
     if (dados.erro) return alert('CEP não encontrado');
-    setForm({ ...form, cidade: `${dados.localidade} - ${dados.uf}` });
+    const bairro = dados.bairro ? `${dados.bairro}, ` : '';
+    setForm({ ...form, cidade: `${bairro}${dados.localidade} - ${dados.uf}` });
   }
 
   const mudar = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -100,40 +101,39 @@ export default function App() {
   if (!token) {
     return (
       <div className="pata">
-      <div className="dedos">
-      <span></span><span></span><span></span><span></span>
-      </div>
-      <div className="almofada">
-        <h1>AdotaPet</h1>
-        <form onSubmit={enviarAuth}>
-          {modoCadastro && (
-            <input placeholder="Nome" value={auth.nome}
-              onChange={(e) => setAuth({ ...auth, nome: e.target.value })} />
-          )}
-          <input placeholder="E-mail" type="email" value={auth.email}
-            onChange={(e) => setAuth({ ...auth, email: e.target.value })} />
-          <input placeholder="Senha" type="password" value={auth.senha}
-            onChange={(e) => setAuth({ ...auth, senha: e.target.value })} />
-          <button>{modoCadastro ? 'Criar conta' : 'Entrar'}</button>
-        </form>
-        <p className="link" onClick={() => setModoCadastro(!modoCadastro)}>
-          {modoCadastro ? 'Já tenho conta' : 'Criar uma conta'}
-        </p>
-      </div>
+        <div className="dedos">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div className="almofada">
+          <img src="/adotapet-logo.gif" alt="AdotaPet" className="gatinho" />
+          <form onSubmit={enviarAuth}>
+            {modoCadastro && (
+              <input placeholder="Nome" value={auth.nome}
+                onChange={(e) => setAuth({ ...auth, nome: e.target.value })} />
+            )}
+            <input placeholder="E-mail" type="email" value={auth.email}
+              onChange={(e) => setAuth({ ...auth, email: e.target.value })} />
+            <input placeholder="Senha" type="password" value={auth.senha}
+              onChange={(e) => setAuth({ ...auth, senha: e.target.value })} />
+            <button>{modoCadastro ? 'Criar conta' : 'Entrar'}</button>
+          </form>
+          <p className="link" onClick={() => setModoCadastro(!modoCadastro)}>
+            {modoCadastro ? 'Já tenho conta' : 'Criar uma conta'}
+          </p>
+        </div>
       </div>
     );
-
   }
 
   return (
     <div className="caixa">
-      <h1>🐾 AdotaPet</h1>
+      <img src="/adotapet-logo.gif" alt="AdotaPet" className="gatinho" />
       <p>Olá, {nomeUsuario}! <button className="sair" onClick={sair}>Sair</button></p>
 
       <form onSubmit={salvarPet}>
         <h3>{editandoId ? 'Editar pet' : 'Cadastrar pet'}</h3>
         <input name="nome" placeholder="Nome do pet" value={form.nome} onChange={mudar} required />
-        <input name="especie" placeholder="Espécie (cão, gato...)" value={form.especie} onChange={mudar} required />
+        <input name="especie" placeholder="Espécie (Canina, Felina...)" value={form.especie} onChange={mudar} required />
         <input name="idade" type="number" placeholder="Idade" value={form.idade} onChange={mudar} />
         <div className="linha">
           <input name="cep" placeholder="CEP" value={form.cep} onChange={mudar} />
